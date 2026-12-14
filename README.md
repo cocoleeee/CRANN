@@ -1,13 +1,31 @@
 # CRANN
 
-CRANN is a web server for retrieving similar single cells from reference atlases and comparing their gene expression.
+CRANN is a web server for finding similar cells across large human single-cell atlases. It uses long-tail-aware approximate nearest neighbor (ANN) search to improve retrieval of rare cell types.
 
-The React frontend is in `frontend/`, the FastAPI backend is in `backend/`, and the HNSW extension required by the backend is in `vendor/wip/`.
+[Open CRANN](https://crann.bioxai.cn/) · [User guide](https://crann.bioxai.cn/guide) · [Browse atlases](https://crann.bioxai.cn/atlases)
+
+## Search modes
+
+- **Built-in Mode** — select cells in a curated atlas and search for similar cells.
+- **Direct Mode** — upload a CSV or TSV expression matrix, including gzip and ZIP files.
+- **Custom Mode** — upload an H5AD file and select query cells on its UMAP.
+
+Results include retrieved cells on UMAP, cell metadata, marker gene comparisons, and genes upregulated in both query and retrieved cells.
 
 ## Run locally
 
-From the repository root, run `docker compose up --build` and open `http://localhost:8001`.
+With Docker and Docker Compose installed, run these commands from a terminal:
 
-The source distribution excludes atlas matrices, generated atlas statistics and UMAP assets, model files, search indexes, and downloadable example datasets. To enable retrieval with an existing index, mount its matching `data/processed/`, `data/catalog/`, and `data/ann/` directories under `data/`. Reference-building and export scripts are in `scripts/`. Example datasets are optional and can be supplied separately under `frontend/public/assets/` before building.
+```sh
+git clone https://github.com/cocoleeee/CRANN.git
+cd CRANN
+docker compose up --build
+```
 
-The project is available under the [Apache License 2.0](LICENSE).
+Open [http://localhost:8001](http://localhost:8001). The repository ships source code and website assets. To run searches locally, supply the matching processed reference data, atlas catalog, model, and index under `data/processed/`, `data/catalog/`, and `data/ann/`. The hosted server is ready to use with its curated atlases.
+
+The React frontend is in [`frontend/`](frontend/), the FastAPI backend is in [`backend/`](backend/), and reference preparation scripts are in [`scripts/`](scripts/).
+
+## License
+
+[Apache License 2.0](LICENSE).
