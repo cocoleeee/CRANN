@@ -1,31 +1,21 @@
 # CRANN
 
-CRANN is a web server for finding similar cells across large human single-cell atlases. It uses long-tail-aware approximate nearest neighbor (ANN) search to improve retrieval of rare cell types.
+CRANN is a web server for finding similar cells across curated human single-cell atlases. It uses long-tail-aware approximate nearest neighbor (ANN) search to improve retrieval of rare cell types.
 
 [Open CRANN](https://crann.bioxai.cn/) · [User guide](https://crann.bioxai.cn/guide) · [Browse atlases](https://crann.bioxai.cn/atlases)
 
 ## Search modes
 
-- **Built-in Mode** — select cells in a curated atlas and search for similar cells.
-- **Direct Mode** — upload a CSV or TSV expression matrix, including gzip and ZIP files.
-- **Custom Mode** — upload an H5AD file and select query cells on its UMAP.
+- **Built-in Mode** starts with cells selected from a curated atlas.
+- **Direct Mode** searches an uploaded CSV or TSV expression matrix. Gzip and ZIP files are supported.
+- **Custom Mode** lets you select query cells on the UMAP of an uploaded H5AD file.
 
-Results include retrieved cells on UMAP, cell metadata, marker gene comparisons, and genes upregulated in both query and retrieved cells.
+Inspect retrieved cells on UMAP, browse their metadata, compare marker genes against a reference background, and identify genes upregulated in both the query and retrieved cells.
 
-## Run locally
+## Source code
 
-With Docker and Docker Compose installed, run these commands from a terminal:
-
-```sh
-git clone https://github.com/cocoleeee/CRANN.git
-cd CRANN
-docker compose up --build
-```
-
-Open [http://localhost:8001](http://localhost:8001). The repository ships source code and website assets. To run searches locally, supply the matching processed reference data, atlas catalog, model, and index under `data/processed/`, `data/catalog/`, and `data/ann/`. The hosted server is ready to use with its curated atlases.
-
-The React frontend is in [`frontend/`](frontend/), the FastAPI backend is in [`backend/`](backend/), and reference preparation scripts are in [`scripts/`](scripts/).
+[React frontend](frontend/) · [FastAPI backend](backend/) · [Reference preparation scripts](scripts/)
 
 ## License
 
-[Apache License 2.0](LICENSE).
+[Apache License 2.0](LICENSE)
