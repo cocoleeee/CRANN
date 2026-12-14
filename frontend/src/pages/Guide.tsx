@@ -69,7 +69,9 @@ export default function Guide() {
   return <section className="page guide-page">
     <div className="page-heading"><div>
       <h1 className="section-title">CRANN guide</h1>
-      <p className="hero-lead">Browse reference atlases, search for similar cells, and compare marker genes.</p>
+      <p className="hero-lead">CRANN uses long-tail-aware approximate nearest neighbor (ANN) search to find similar cells
+        across curated atlases of more than five million human cells while reducing retrieval bias against rare cell types.
+        Upload your own single-cell data, inspect the retrieved cells, and compare marker genes across atlases.</p>
     </div></div>
     <div className="guide-layout">
       <nav className="guide-nav" aria-label="Guide contents">
