@@ -1959,6 +1959,7 @@ body { background: #f7f9f7; }
 .nav a { padding: .55rem .9rem; font-weight: 500; }
 .site-footer { display:flex; justify-content:space-between; gap:1rem; border-top:1px solid var(--line); padding:1.2rem max(1.5rem, calc((100vw - 1200px) / 2)); }
 .site-footer a, .text-link { color:var(--teal); font-weight:500; }
+.site-footer-links { display: flex; flex-wrap: wrap; gap: .4rem .85rem; }
 :where(a, button, input, select, summary, [tabindex]):focus-visible { outline:3px solid #478f83; outline-offset:4px; }
 .skip-link { position:fixed; left:1rem; top:-100px; z-index:100; background:white; padding:1rem; border:1px solid var(--teal); border-radius:8px; }
 .skip-link:focus { top:1rem; }

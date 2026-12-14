@@ -68,7 +68,10 @@ export default function Layout({ workspace }: { workspace: ReactNode }) {
         <div className="site-footer-inner">
           <span>{brandName} · {brandTagline}</span>
           <span>津ICP备2024022781号</span>
-          <a href="https://www.apache.org/licenses/LICENSE-2.0">Open source under the Apache License 2.0</a>
+          <div className="site-footer-links">
+            <a href="https://www.apache.org/licenses/LICENSE-2.0">Open source under the Apache License 2.0</a>
+            <a href="https://github.com/cocoleeee/CRANN">GitHub</a>
+          </div>
         </div>
       </footer>
     </div>
